@@ -1,0 +1,42 @@
+<!-- Top Navigation Bar for Main Canvas -->
+<header class="app-topbar">
+  <div class="topbar-left">
+    <button class="mobile-menu-btn" id="sidebar-toggle-btn" aria-label="Open Navigation Menu">
+      <i data-lucide="menu" class="lucide-icon-sm"></i>
+    </button>
+    <div class="topbar-brand-mobile">
+      <img src="/logo.svg" alt="Portalix" width="26" height="26" style="border-radius: 6px; display: block;" />
+      <span class="topbar-brand-title">Portalix</span>
+    </div>
+  </div>
+
+  <% if (typeof showSearch !== 'undefined' && showSearch) { %>
+  <div class="search-wrapper">
+    <i data-lucide="search" class="search-icon"></i>
+    <input 
+      type="text" 
+      id="search-input" 
+      class="search-input" 
+      placeholder="Search sites, anime, manga, sports..." 
+      autocomplete="off"
+      aria-label="Search directory"
+    />
+    <button id="search-clear-btn" class="search-clear-btn" title="Clear Search" aria-label="Clear Search" style="display: none;">
+      <i data-lucide="x" class="lucide-icon-xs"></i>
+    </button>
+    <div class="search-shortcuts-group">
+      <kbd class="search-shortcut">/</kbd>
+    </div>
+  </div>
+  <% } else { %>
+  <div class="topbar-spacer"></div>
+  <% } %>
+
+  <div class="topbar-right">
+    <!-- Theme Toggle Icon Button (Light / Dark) -->
+    <button id="theme-toggle-btn" class="topbar-theme-icon-btn" title="Toggle Light/Dark Theme" aria-label="Toggle theme mode">
+      <i data-lucide="sun" id="theme-icon-light" class="lucide-icon-sm"></i>
+      <i data-lucide="moon" id="theme-icon-dark" class="lucide-icon-sm"></i>
+    </button>
+  </div>
+</header>

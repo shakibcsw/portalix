@@ -1,0 +1,98 @@
+  <!-- Detailed Footer -->
+  <footer class="detailed-footer">
+    <div class="footer-grid">
+      <!-- Brand & Mission -->
+      <div class="footer-brand">
+        <div class="footer-brand-title">
+          <img src="/logo.svg" alt="Portalix" width="24" height="24" style="border-radius: 6px; display: block; flex-shrink: 0;" />
+          <span>Portalix Directory</span>
+        </div>
+        <p class="footer-brand-desc">
+          Portalix is a high-efficiency directory designed for swift navigation across verified streaming platforms, official anime and manga publishers, and open-source media tools.
+        </p>
+        <div style="display: flex; gap: 12px; margin-top: 4px;">
+          <a href="/about" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: underline;">About Project</a>
+        </div>
+      </div>
+
+      <!-- Categories Links -->
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <% categories.forEach(function(cat) { %>
+            <li>
+              <a href="/#section-<%= cat.id %>" onclick="if (typeof filterByCategory === 'function') { filterByCategory('<%= cat.name %>'); return false; }">
+                <i data-lucide="<%= cat.icon %>" class="lucide-icon-xs"></i>
+                <span><%= cat.name %></span>
+                <span class="footer-badge-count"><%= cat.count %></span>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li>
+            <a href="/">
+              <i data-lucide="compass" class="lucide-icon-xs"></i>
+              <span>Directory Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="/about">
+              <i data-lucide="info" class="lucide-icon-xs"></i>
+              <span>About Portalix</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="footer-col">
+        <h4>Disclaimer</h4>
+        <p class="legal-notice">
+          Portalix operates strictly as a curated directory of verified, legitimate, and valuable web resources. We index official platforms, public domain libraries, and licensed streaming services.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom copyright row -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span>© 2026 <strong>Portalix</strong>. All rights reserved.</span>
+      </div>
+      <div>
+        <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <i data-lucide="arrow-up" class="lucide-icon-xs"></i>
+          <span>Back to Top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Zoom Prevention: CSS & Touch Gestures -->
+  <style>
+    html, body {
+      touch-action: pan-x pan-y;
+    }
+  </style>
+  <script>
+    // Prevent iOS Safari and mobile gesture/pinch zooming
+    document.addEventListener('gesturestart', function (e) {
+      e.preventDefault();
+    });
+    document.addEventListener('gesturechange', function (e) {
+      e.preventDefault();
+    });
+    document.addEventListener('gestureend', function (e) {
+      e.preventDefault();
+    });
+    document.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  </script>
