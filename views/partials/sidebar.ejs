@@ -1,0 +1,59 @@
+<div class="sidebar-inner">
+  <!-- Brand / Logo -->
+  <div class="sidebar-header">
+    <a href="/" class="sidebar-brand">
+      <img src="/logo.svg" alt="Portalix" width="30" height="30" class="sidebar-brand-logo" />
+      <div class="sidebar-brand-info">
+        <span class="sidebar-brand-title">Portalix</span>
+        <span class="sidebar-brand-badge">Directory</span>
+      </div>
+    </a>
+    <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Sidebar">
+      <i data-lucide="x" class="lucide-icon-sm"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar Scrollable Navigation -->
+  <div class="sidebar-nav-scroll">
+    <!-- Primary Filter Section -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Navigation</div>
+      <div class="sidebar-nav-list">
+        <button class="sidebar-nav-item <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>" data-category="all" id="nav-all">
+          <i data-lucide="compass" class="lucide-icon-sm"></i>
+          <span class="nav-text">All Directory</span>
+          <span class="nav-count"><%= typeof totalCount !== 'undefined' ? totalCount : '' %></span>
+        </button>
+        <button class="sidebar-nav-item" data-category="starred" id="nav-starred">
+          <i data-lucide="bookmark" class="lucide-icon-sm"></i>
+          <span class="nav-text">Bookmarks</span>
+          <span class="nav-count" id="starred-count-sidebar">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Categories</div>
+      <div class="sidebar-nav-list" id="sidebar-categories-list">
+        <% if (typeof categories !== 'undefined') { %>
+          <% categories.forEach(function(cat) { %>
+            <button class="sidebar-nav-item sidebar-cat-btn" data-category="<%= cat.name %>" data-section-id="section-<%= cat.id %>">
+              <i data-lucide="<%= cat.icon %>" class="lucide-icon-sm"></i>
+              <span class="nav-text"><%= cat.name %></span>
+              <span class="nav-count"><%= cat.count %></span>
+            </button>
+          <% }); %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Bottom -->
+  <div class="sidebar-footer">
+    <a href="/about" class="sidebar-nav-item <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'active' : '' %>">
+      <i data-lucide="info" class="lucide-icon-sm"></i>
+      <span class="nav-text">About Portalix</span>
+    </a>
+  </div>
+</div>
