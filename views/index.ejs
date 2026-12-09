@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>Portalix — Streaming &amp; Media Directory for Movies, Anime, Manga &amp; Sports</title>
+  <meta name="title" content="Portalix — Streaming &amp; Media Directory for Movies, Anime, Manga &amp; Sports">
+  <meta name="description" content="Discover 70+ curated streaming platforms, anime publishers, manga readers, live sports broadcasters, and open-source media applications with instant search, category filtering, and bookmarks.">
+  <meta name="keywords" content="portalix, streaming directory, free movies, legal streaming, anime official, manga reader, live sports, football, media tools, open source apps, online entertainment">
+  <meta name="author" content="Portalix">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#090a0c" id="meta-theme-color">
+  <link rel="canonical" href="https://portalix.vercel.app/">
+
+  <!-- Favicon & App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portalix.vercel.app/">
+  <meta property="og:site_name" content="Portalix">
+  <meta property="og:title" content="Portalix — Streaming &amp; Media Directory for Movies, Anime, Manga &amp; Sports">
+  <meta property="og:description" content="Direct, instant access to curated movies, anime, manga, live sports streams, paid streaming platforms, and utility apps.">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://portalix.vercel.app/">
+  <meta name="twitter:title" content="Portalix — Streaming &amp; Media Directory for Movies, Anime, Manga &amp; Sports">
+  <meta name="twitter:description" content="Direct, instant access to curated movies, anime, manga, live sports streams, paid streaming platforms, and utility apps.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://portalix.vercel.app/#website",
+        "url": "https://portalix.vercel.app/",
+        "name": "Portalix",
+        "description": "High-Performance Minimalist Media & Streaming Directory",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://portalix.vercel.app/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://portalix.vercel.app/#organization",
+        "name": "Portalix",
+        "url": "https://portalix.vercel.app/"
+      },
+      {
+        "@type": "ItemList",
+        "name": "Portalix Streaming Categories",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Movies & Shows" },
+          { "@type": "ListItem", "position": 2, "name": "Anime" },
+          { "@type": "ListItem", "position": 3, "name": "Manga" },
+          { "@type": "ListItem", "position": 4, "name": "Live TV & Sports" },
+          { "@type": "ListItem", "position": 5, "name": "Paid Platforms" },
+          { "@type": "ListItem", "position": 6, "name": "Apps" },
+          { "@type": "ListItem", "position": 7, "name": "K Drama" },
+          { "@type": "ListItem", "position": 8, "name": "Download" },
+          { "@type": "ListItem", "position": 9, "name": "Games" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Prevent FOUC: Instant Device Theme Detection -->
+  <script>
+    (function() {
+      try {
+        let mode = localStorage.getItem('portalix_theme_mode');
+        if (!mode || (mode !== 'light' && mode !== 'dark')) {
+          mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', mode);
+      } catch(e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --color-scheme: dark;
+      --bg: #090a0c;
+      --bg-sidebar: #0e1014;
+      --bg-sidebar-hover: #161920;
+      --bg-sidebar-active: #1e222b;
+      --bg-card: #13151a;
+      --bg-card-hover: #191c23;
+      --bg-input: #0f1116;
+      --border: #1f232c;
+      --border-light: #2c313c;
+      --border-focus: #4b5262;
+      --text: #f0f2f5;
+      --text-muted: #8e94a0;
+      --text-dim: #5c6270;
+      --accent: #e2e8f0;
+      --accent-glow: rgba(226, 232, 240, 0.08);
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+      --tag-default-bg: #1c1f26;
+      --tag-default-text: #9ca3af;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="light"] {
+      --color-scheme: light;
+      --bg: #f8f9fa;
+      --bg-sidebar: #ffffff;
+      --bg-sidebar-hover: #f1f3f5;
+      --bg-sidebar-active: #e9ecef;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f3f5;
+      --bg-input: #ffffff;
+      --border: #e2e4e8;
+      --border-light: #d0d4dc;
+      --border-focus: #8c93a0;
+      --text: #111418;
+      --text-muted: #575e6b;
+      --text-dim: #8b929e;
+      --accent: #1e2229;
+      --accent-glow: rgba(30, 34, 41, 0.06);
+      --tag-default-bg: #f1f3f5;
+      --tag-default-text: #47505d;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --color-scheme: light;
+        --bg: #f8f9fa;
+        --bg-sidebar: #ffffff;
+        --bg-sidebar-hover: #f1f3f5;
+        --bg-sidebar-active: #e9ecef;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f1f3f5;
+        --bg-input: #ffffff;
+        --border: #e2e4e8;
+        --border-light: #d0d4dc;
+        --border-focus: #8c93a0;
+        --text: #111418;
+        --text-muted: #575e6b;
+        --text-dim: #8b929e;
+        --accent: #1e2229;
+        --accent-glow: rgba(30, 34, 41, 0.06);
+        --tag-default-bg: #f1f3f5;
+        --tag-default-text: #47505d;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Minimal Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-light);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--border-focus);
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) transparent;
+    }
+
+    /* Lucide Icon Helpers */
+    .lucide-icon-xs, svg.lucide-icon-xs {
+      width: 13px !important;
+      height: 13px !important;
+      min-width: 13px;
+      min-height: 13px;
+      stroke-width: 2.2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .lucide-icon-sm, svg.lucide-icon-sm {
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px;
+      min-height: 16px;
+      stroke-width: 2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .lucide-icon-md, svg.lucide-icon-md {
+      width: 18px !important;
+      height: 18px !important;
+      min-width: 18px;
+      min-height: 18px;
+      stroke-width: 2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────
+       DASHBOARD APP LAYOUT SHELL
+    ───────────────────────────────────── */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Sidebar Overlay (Mobile backdrop) */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 990;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .sidebar-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Left Sidebar */
+    aside.sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      left: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      z-index: 995;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sidebar-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Sidebar Header */
+    .sidebar-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      height: var(--topbar-height);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-logo {
+      border-radius: 7px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sidebar-brand-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .sidebar-brand-badge {
+      font-size: 0.68rem;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      line-height: 0;
+    }
+    .sidebar-close-btn:hover {
+      color: var(--text);
+      background: var(--bg-sidebar-hover);
+    }
+
+    /* Sidebar Scrollable Nav */
+    .sidebar-nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding: 4px 10px 6px;
+    }
+
+    .sidebar-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .sidebar-nav-item:hover {
+      color: var(--text);
+      background: var(--bg-sidebar-hover);
+    }
+
+    .sidebar-nav-item.active {
+      color: var(--text);
+      background: var(--bg-sidebar-active);
+      font-weight: 600;
+    }
+
+    .sidebar-nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: var(--accent);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .sidebar-nav-item .nav-text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-nav-item .nav-count {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+
+    .sidebar-nav-item.active .nav-count {
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+
+    .nav-ext-tag {
+      font-size: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .nav-status-dot {
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      padding: 14px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-sidebar);
+    }
+
+    .sidebar-theme-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sidebar-theme-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    .theme-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .theme-sub-hint {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─────────────────────────────────────
+       MAIN CANVAS AREA
+    ───────────────────────────────────── */
+    .main-canvas {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* Top Navigation Bar */
+    header.app-topbar {
+      height: var(--topbar-height);
+      position: sticky;
+      top: 0;
+      z-index: 980;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      line-height: 0;
+    }
+    .mobile-menu-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .topbar-brand-mobile {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Topbar Search Bar */
+    .search-wrapper {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 65px 9px 38px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 36px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      border-radius: 4px;
+    }
+    .search-clear-btn:hover {
+      color: var(--text);
+    }
+
+    .search-shortcuts-group {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      pointer-events: none;
+    }
+
+    .search-shortcut {
+      font-size: 0.72rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .topbar-spacer {
+      flex: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* View Switcher */
+    .view-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+    }
+
+    .view-btn.active {
+      background: var(--bg-sidebar-active);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .topbar-theme-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topbar-theme-icon-btn:hover {
+      color: var(--text);
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    .topbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: all 0.15s ease;
+    }
+
+    .topbar-link:hover, .topbar-link.active {
+      color: var(--text);
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    /* ─────────────────────────────────────
+       DASHBOARD HERO & QUICK METRICS
+    ───────────────────────────────────── */
+    .dashboard-hero {
+      padding: 24px 28px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title-group h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-title-group p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 650px;
+    }
+
+    .hero-stats-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-chip i {
+      color: #10b981;
+    }
+
+    .stat-chip strong {
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Quick Category Pills */
+    .category-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      background: var(--bg-card-hover);
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+
+    .cat-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .cat-pill.active .cat-pill-count {
+      background: rgba(0, 0, 0, 0.2);
+      color: inherit;
+    }
+
+    .cat-pill-count {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-input);
+      padding: 1px 5px;
+      border-radius: 9999px;
+    }
+
+    /* ─────────────────────────────────────
+       MAIN CONTENT CONTAINER
+    ───────────────────────────────────── */
+    main.main-content {
+      flex: 1;
+      padding: 24px 28px 60px;
+      width: 100%;
+    }
+
+    /* Filter Status Bar */
+    .results-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .active-filter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .filter-reset-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 1px;
+    }
+    .filter-reset-btn:hover {
+      color: var(--text);
+    }
+
+    /* ─────────────────────────────────────
+       CATEGORY SECTIONS & CARDS GRID
+    ───────────────────────────────────── */
+    .category-section {
+      margin-bottom: 40px;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .category-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .category-count-badge {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Cards Grid (Default Grid Mode) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .site-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 110px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .site-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .site-card:active {
+      transform: scale(0.99);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .card-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .favicon-box {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .favicon-box img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+
+    .favicon-fallback {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card-title-group {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+      min-width: 0;
+      display: block;
+    }
+
+    .card-domain {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+      min-width: 0;
+      display: block;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-grow: 0;
+    }
+
+    .copy-link-btn, .star-btn {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-link-btn:hover {
+      color: var(--text);
+      background: var(--bg-card-hover);
+      border-color: var(--border-focus);
+    }
+
+    .copy-link-btn:active {
+      transform: scale(0.92);
+    }
+
+    .star-btn:hover {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .star-btn.starred {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.2);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    .star-btn.starred svg {
+      fill: #fbbf24;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .tags-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag-default {
+      background: var(--tag-default-bg);
+      color: var(--tag-default-text);
+      border: 1px solid var(--border);
+    }
+
+    /* Category-Specific Color Tags & Badges (Clean, Refined - No Indigo, No Blue) */
+    .tag-chip[data-category="Movies & Shows"], .tag-chip[data-category="movies-shows"] {
+      background: rgba(244, 63, 94, 0.12);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.25);
+    }
+    .tag-chip[data-category="Anime"], .tag-chip[data-category="anime"] {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .tag-chip[data-category="Manga"], .tag-chip[data-category="manga"] {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .tag-chip[data-category="Live TV & Sports"], .tag-chip[data-category="live-tv-sports"] {
+      background: rgba(20, 184, 166, 0.12);
+      color: #2dd4bf;
+      border: 1px solid rgba(20, 184, 166, 0.25);
+    }
+    .tag-chip[data-category="Paid"], .tag-chip[data-category="paid"] {
+      background: rgba(168, 85, 247, 0.12);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+    }
+    .tag-chip[data-category="Apps"], .tag-chip[data-category="apps"] {
+      background: rgba(249, 115, 22, 0.12);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.25);
+    }
+    .tag-chip[data-category="K Drama"], .tag-chip[data-category="k-drama"] {
+      background: rgba(236, 72, 153, 0.12);
+      color: #f472b6;
+      border: 1px solid rgba(236, 72, 153, 0.25);
+    }
+    .tag-chip[data-category="Download"], .tag-chip[data-category="download"] {
+      background: rgba(5, 150, 105, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+    .tag-chip[data-category="Games"], .tag-chip[data-category="games"] {
+      background: rgba(132, 204, 22, 0.12);
+      color: #a3e635;
+      border: 1px solid rgba(132, 204, 22, 0.25);
+    }
+
+    [data-theme="light"] .tag-chip[data-category="Movies & Shows"], [data-theme="light"] .tag-chip[data-category="movies-shows"] {
+      background: rgba(244, 63, 94, 0.09);
+      color: #e11d48;
+      border: 1px solid rgba(244, 63, 94, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Anime"], [data-theme="light"] .tag-chip[data-category="anime"] {
+      background: rgba(16, 185, 129, 0.09);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Manga"], [data-theme="light"] .tag-chip[data-category="manga"] {
+      background: rgba(245, 158, 11, 0.09);
+      color: #d97706;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Live TV & Sports"], [data-theme="light"] .tag-chip[data-category="live-tv-sports"] {
+      background: rgba(20, 184, 166, 0.09);
+      color: #0d9488;
+      border: 1px solid rgba(20, 184, 166, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Paid"], [data-theme="light"] .tag-chip[data-category="paid"] {
+      background: rgba(168, 85, 247, 0.09);
+      color: #9333ea;
+      border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Apps"], [data-theme="light"] .tag-chip[data-category="apps"] {
+      background: rgba(249, 115, 22, 0.09);
+      color: #ea580c;
+      border: 1px solid rgba(249, 115, 22, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="K Drama"], [data-theme="light"] .tag-chip[data-category="k-drama"] {
+      background: rgba(236, 72, 153, 0.09);
+      color: #db2777;
+      border: 1px solid rgba(236, 72, 153, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Download"], [data-theme="light"] .tag-chip[data-category="download"] {
+      background: rgba(5, 150, 105, 0.09);
+      color: #047857;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+    }
+    [data-theme="light"] .tag-chip[data-category="Games"], [data-theme="light"] .tag-chip[data-category="games"] {
+      background: rgba(132, 204, 22, 0.09);
+      color: #65a30d;
+      border: 1px solid rgba(132, 204, 22, 0.2);
+    }
+
+    /* Category Signature Icon Accents */
+    .sidebar-nav-item[data-category="Movies & Shows"] i, .cat-pill[data-category="Movies & Shows"] i, .category-section[data-category-section="Movies & Shows"] .category-title i { color: #f43f5e; }
+    .sidebar-nav-item[data-category="Anime"] i, .cat-pill[data-category="Anime"] i, .category-section[data-category-section="Anime"] .category-title i { color: #10b981; }
+    .sidebar-nav-item[data-category="Manga"] i, .cat-pill[data-category="Manga"] i, .category-section[data-category-section="Manga"] .category-title i { color: #f59e0b; }
+    .sidebar-nav-item[data-category="Live TV & Sports"] i, .cat-pill[data-category="Live TV & Sports"] i, .category-section[data-category-section="Live TV & Sports"] .category-title i { color: #14b8a6; }
+    .sidebar-nav-item[data-category="Paid"] i, .cat-pill[data-category="Paid"] i, .category-section[data-category-section="Paid"] .category-title i { color: #a855f7; }
+    .sidebar-nav-item[data-category="Apps"] i, .cat-pill[data-category="Apps"] i, .category-section[data-category-section="Apps"] .category-title i { color: #f97316; }
+    .sidebar-nav-item[data-category="K Drama"] i, .cat-pill[data-category="K Drama"] i, .category-section[data-category-section="K Drama"] .category-title i { color: #ec4899; }
+    .sidebar-nav-item[data-category="Download"] i, .cat-pill[data-category="Download"] i, .category-section[data-category-section="Download"] .category-title i { color: #059669; }
+    .sidebar-nav-item[data-category="Games"] i, .cat-pill[data-category="Games"] i, .category-section[data-category-section="Games"] .category-title i { color: #84cc16; }
+    .sidebar-nav-item[data-category="starred"] i, .cat-pill[data-category="starred"] i { color: #f59e0b; }
+
+    /* Active Category Sidebar Indicators & Counts */
+    .sidebar-nav-item.active[data-category="Movies & Shows"]::before { background: #f43f5e; }
+    .sidebar-nav-item.active[data-category="Anime"]::before { background: #10b981; }
+    .sidebar-nav-item.active[data-category="Manga"]::before { background: #f59e0b; }
+    .sidebar-nav-item.active[data-category="Live TV & Sports"]::before { background: #14b8a6; }
+    .sidebar-nav-item.active[data-category="Paid"]::before { background: #a855f7; }
+    .sidebar-nav-item.active[data-category="Apps"]::before { background: #f97316; }
+    .sidebar-nav-item.active[data-category="K Drama"]::before { background: #ec4899; }
+    .sidebar-nav-item.active[data-category="Download"]::before { background: #059669; }
+    .sidebar-nav-item.active[data-category="Games"]::before { background: #84cc16; }
+    .sidebar-nav-item.active[data-category="starred"]::before { background: #f59e0b; }
+
+    .sidebar-nav-item.active[data-category="Movies & Shows"] .nav-count { border-color: rgba(244, 63, 94, 0.35); color: #fb7185; }
+    .sidebar-nav-item.active[data-category="Anime"] .nav-count { border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
+    .sidebar-nav-item.active[data-category="Manga"] .nav-count { border-color: rgba(245, 158, 11, 0.35); color: #fbbf24; }
+    .sidebar-nav-item.active[data-category="Live TV & Sports"] .nav-count { border-color: rgba(20, 184, 166, 0.35); color: #2dd4bf; }
+    .sidebar-nav-item.active[data-category="Paid"] .nav-count { border-color: rgba(168, 85, 247, 0.35); color: #c084fc; }
+    .sidebar-nav-item.active[data-category="Apps"] .nav-count { border-color: rgba(249, 115, 22, 0.35); color: #fb923c; }
+    .sidebar-nav-item.active[data-category="K Drama"] .nav-count { border-color: rgba(236, 72, 153, 0.35); color: #f472b6; }
+    .sidebar-nav-item.active[data-category="Download"] .nav-count { border-color: rgba(5, 150, 105, 0.35); color: #34d399; }
+    .sidebar-nav-item.active[data-category="Games"] .nav-count { border-color: rgba(132, 204, 22, 0.35); color: #a3e635; }
+    .sidebar-nav-item.active[data-category="starred"] .nav-count { border-color: rgba(245, 158, 11, 0.35); color: #fbbf24; }
+
+    /* Active Category Pills */
+    .cat-pill.active[data-category="Movies & Shows"] { background: rgba(244, 63, 94, 0.16); color: #fb7185; border-color: rgba(244, 63, 94, 0.45); }
+    .cat-pill.active[data-category="Anime"] { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.45); }
+    .cat-pill.active[data-category="Manga"] { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+    .cat-pill.active[data-category="Live TV & Sports"] { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; border-color: rgba(20, 184, 166, 0.45); }
+    .cat-pill.active[data-category="Paid"] { background: rgba(168, 85, 247, 0.16); color: #c084fc; border-color: rgba(168, 85, 247, 0.45); }
+    .cat-pill.active[data-category="Apps"] { background: rgba(249, 115, 22, 0.16); color: #fb923c; border-color: rgba(249, 115, 22, 0.45); }
+    .cat-pill.active[data-category="K Drama"] { background: rgba(236, 72, 153, 0.16); color: #f472b6; border-color: rgba(236, 72, 153, 0.45); }
+    .cat-pill.active[data-category="Download"] { background: rgba(5, 150, 105, 0.16); color: #34d399; border-color: rgba(5, 150, 105, 0.45); }
+    .cat-pill.active[data-category="Games"] { background: rgba(132, 204, 22, 0.16); color: #a3e635; border-color: rgba(132, 204, 22, 0.45); }
+    .cat-pill.active[data-category="starred"] { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+
+    .card-ext-link {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .card-ext-link:hover, .site-card:hover .card-ext-link {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* ─────────────────────────────────────
+       COMPACT LIST VIEW MODE
+    ───────────────────────────────────── */
+    .cards-grid.list-view {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .cards-grid.list-view .site-card {
+      min-height: auto;
+      padding: 10px 16px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cards-grid.list-view .card-top {
+      margin-bottom: 0;
+      flex: 1;
+      align-items: center;
+    }
+
+    .cards-grid.list-view .card-bottom {
+      border-top: none;
+      padding-top: 0;
+      flex-shrink: 0;
+    }
+
+    /* Empty Search State */
+    #empty-state {
+      display: none;
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-lg);
+      margin-bottom: 40px;
+    }
+
+    #empty-state i {
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    #empty-state h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    #empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .empty-state-reset-btn {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-focus);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 1100;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─────────────────────────────────────
+       FOOTER (Inside Canvas)
+    ───────────────────────────────────── */
+    footer.detailed-footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 44px 28px 24px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--text);
+    }
+
+    .footer-badge-count {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+
+    .legal-notice {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .back-to-top-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .back-to-top-btn:hover {
+      color: var(--text);
+      background: var(--bg-card-hover);
+    }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE BREAKPOINTS
+    ───────────────────────────────────── */
+    @media (max-width: 1200px) {
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      aside.sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 280px;
+        max-width: 85vw;
+        transform: translateX(-100%);
+        box-shadow: 0 0 35px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+      }
+      aside.sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-close-btn {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar-brand-mobile {
+        display: flex;
+      }
+      header.app-topbar {
+        padding: 0 16px;
+      }
+      .dashboard-hero {
+        padding: 20px 16px 14px;
+      }
+      main.main-content {
+        padding: 20px 16px 48px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .dashboard-hero {
+        padding: 16px 14px 12px;
+      }
+      main.main-content {
+        padding: 16px 14px 40px;
+      }
+      .hero-title-group h1 {
+        font-size: 1.22rem;
+      }
+      .hero-title-group p {
+        font-size: 0.82rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .site-card {
+        padding: 12px 14px;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      header.app-topbar {
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .topbar-brand-title {
+        display: none;
+      }
+      .search-wrapper {
+        max-width: 100%;
+        min-width: 0;
+      }
+      .search-input {
+        font-size: 0.82rem;
+        padding: 7px 28px 7px 32px;
+        height: 36px;
+      }
+      .search-icon {
+        width: 14px;
+        height: 14px;
+        left: 10px;
+      }
+      .search-shortcuts-group {
+        display: none;
+      }
+      .dashboard-hero {
+        padding: 14px 12px 10px;
+      }
+      main.main-content {
+        padding: 14px 12px 36px;
+      }
+      .hero-title-group h1 {
+        font-size: 1.15rem;
+      }
+      .hero-title-group p {
+        font-size: 0.8rem;
+      }
+      .results-status-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .category-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      footer.detailed-footer {
+        padding: 32px 12px 20px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      #toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <%- include('partials/sidebar', { categories: categories, totalCount: totalCount, activePage: 'home' }) %>
+    </aside>
+
+    <!-- Main Canvas Area -->
+    <div class="main-canvas">
+      <!-- App Topbar Partial -->
+      <%- include('partials/header', { showSearch: true, activePage: 'home', totalCount: totalCount }) %>
+
+      <!-- Dashboard Hero / Intro Banner -->
+      <div class="dashboard-hero">
+        <div class="hero-top-row">
+          <div class="hero-title-group">
+            <h1>Streaming &amp; Media Directory</h1>
+            <p>Direct access to verified streaming platforms, official anime &amp; manga publishers, live sports broadcasters, and open media tools.</p>
+          </div>
+          <div class="hero-stats-chips">
+            <div class="stat-chip">
+              <i data-lucide="database" class="lucide-icon-xs"></i>
+              <span>Total Sites: <strong><%= totalCount %></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Quick Category Pills -->
+        <div class="category-pills-bar" id="category-pills-bar">
+          <button class="cat-pill active" data-category="all">
+            <i data-lucide="layout-grid" class="lucide-icon-xs"></i>
+            <span>All</span>
+            <span class="cat-pill-count"><%= totalCount %></span>
+          </button>
+          <% categories.forEach(function(cat) { %>
+            <button class="cat-pill" data-category="<%= cat.name %>">
+              <i data-lucide="<%= cat.icon %>" class="lucide-icon-xs"></i>
+              <span><%= cat.name %></span>
+              <span class="cat-pill-count"><%= cat.count %></span>
+            </button>
+          <% }); %>
+          <button class="cat-pill" data-category="starred">
+            <i data-lucide="bookmark" class="lucide-icon-xs"></i>
+            <span>Bookmarks</span>
+            <span class="cat-pill-count" id="starred-count-pill">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Directory Content -->
+      <main class="main-content">
+        <!-- Results Summary Bar -->
+        <div class="results-status-bar">
+          <div class="status-left">
+            <span id="results-count-text">Showing <%= totalCount %> sites</span>
+            <div class="active-filter-badge">
+              <span id="active-filter-text">All Directory</span>
+              <button class="filter-reset-btn" id="filter-reset-btn" title="Reset filter" aria-label="Reset to all">
+                <i data-lucide="x" class="lucide-icon-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty Search / Filter State -->
+        <div id="empty-state">
+          <i data-lucide="search-x" style="width: 40px; height: 40px; stroke-width: 1.5;"></i>
+          <h3>No matching resources found</h3>
+          <p>Try searching for different keywords, tags, domains or reset your filter.</p>
+          <button class="empty-state-reset-btn" onclick="resetFilters()">Reset to All Sites</button>
+        </div>
+
+        <!-- Category Sections rendered with EJS -->
+        <div id="directory-container">
+          <% categories.forEach(function(cat) { 
+              const catSites = sites.filter(function(s) { 
+                return s.category === cat.name; 
+              });
+              if (catSites.length > 0) {
+          %>
+            <section class="category-section" id="section-<%= cat.id %>" data-category-section="<%= cat.name %>">
+              <div class="category-header">
+                <div>
+                  <h2 class="category-title">
+                    <i data-lucide="<%= cat.icon %>" class="lucide-icon-md"></i>
+                    <span><%= cat.name %></span>
+                  </h2>
+                  <div class="category-desc"><%= cat.desc %></div>
+                </div>
+                <span class="category-count-badge"><%= catSites.length %> sites</span>
+              </div>
+              <div class="cards-grid" data-grid-container="true">
+                <% catSites.forEach(function(site) { %>
+                  <%- include('partials/card', { site: site }) %>
+                <% }); %>
+              </div>
+            </section>
+          <% } }); %>
+        </div>
+      </main>
+
+      <!-- Footer Partial -->
+      <%- include('partials/footer') %>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <i data-lucide="check-circle-2" class="lucide-icon-sm" style="color: #4ade80;"></i>
+    <span id="toast-msg">Link copied to clipboard!</span>
+  </div>
+
+  <!-- Application Scripts -->
+  <script>
+    // State variables
+    let savedTheme = localStorage.getItem('portalix_theme_mode');
+    if (!savedTheme || (savedTheme !== 'light' && savedTheme !== 'dark')) {
+      savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    let currentThemeMode = savedTheme;
+    let starred = new Set(JSON.parse(localStorage.getItem('portalix_bookmarks') || '[]'));
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    // DOM Elements
+    const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
+    const resultsCountText = document.getElementById('results-count-text');
+    const activeFilterText = document.getElementById('active-filter-text');
+    const filterResetBtn = document.getElementById('filter-reset-btn');
+    const emptyState = document.getElementById('empty-state');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    const allCards = document.querySelectorAll('.site-card');
+    const categorySections = document.querySelectorAll('.category-section');
+    const gridContainers = document.querySelectorAll('[data-grid-container="true"]');
+    
+    // Sidebar & Navigation Elements
+    const sidebar = document.getElementById('app-sidebar');
+    const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+    const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const sidebarNavItems = document.querySelectorAll('.sidebar-nav-item');
+    const categoryPills = document.querySelectorAll('.cat-pill');
+
+    // ─────────────────────────────────────
+    // Theme Management (Light / Dark)
+    // ─────────────────────────────────────
+    function applyTheme(mode) {
+      currentThemeMode = mode;
+      localStorage.setItem('portalix_theme_mode', mode);
+      document.documentElement.setAttribute('data-theme', mode);
+
+      const iconLight = document.getElementById('theme-icon-light');
+      const iconDark = document.getElementById('theme-icon-dark');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+
+      if (mode === 'light') {
+        if (metaThemeColor) metaThemeColor.setAttribute('content', '#f8f9fa');
+        if (iconLight) iconLight.style.display = 'none';
+        if (iconDark) iconDark.style.display = 'inline-block';
+      } else {
+        if (metaThemeColor) metaThemeColor.setAttribute('content', '#090a0c');
+        if (iconLight) iconLight.style.display = 'inline-block';
+        if (iconDark) iconDark.style.display = 'none';
+      }
+
+      refreshIcons();
+    }
+
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const nextMode = (currentThemeMode === 'dark') ? 'light' : 'dark';
+        applyTheme(nextMode);
+      });
+    }
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      const stored = localStorage.getItem('portalix_theme_mode');
+      if (!stored) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+
+    applyTheme(currentThemeMode);
+
+    // ─────────────────────────────────────
+    // Mobile Sidebar Drawer Controls
+    // ─────────────────────────────────────
+    function openSidebar() {
+      if (sidebar) sidebar.classList.add('open');
+      if (sidebarOverlay) sidebarOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      if (sidebar) sidebar.classList.remove('open');
+      if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', openSidebar);
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // ─────────────────────────────────────
+    // Lucide Icons Refresh
+    // ─────────────────────────────────────
+    function refreshIcons() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+    document.addEventListener('DOMContentLoaded', refreshIcons);
+
+    // ─────────────────────────────────────
+    // Bookmarking / Starred System
+    // ─────────────────────────────────────
+    function updateStarredUI() {
+      const count = starred.size;
+      const countSidebar = document.getElementById('starred-count-sidebar');
+      const countPill = document.getElementById('starred-count-pill');
+      if (countSidebar) countSidebar.textContent = count;
+      if (countPill) countPill.textContent = count;
+
+      localStorage.setItem('portalix_bookmarks', JSON.stringify([...starred]));
+      
+      allCards.forEach(card => {
+        const id = card.getAttribute('data-id');
+        const starBtn = card.querySelector('.star-btn');
+        if (starBtn) {
+          if (starred.has(id)) {
+            starBtn.classList.add('starred');
+            starBtn.setAttribute('title', 'Remove bookmark');
+          } else {
+            starBtn.classList.remove('starred');
+            starBtn.setAttribute('title', 'Bookmark');
+          }
+        }
+      });
+      refreshIcons();
+    }
+    updateStarredUI();
+
+    function showToast(text) {
+      if (toastMsg) toastMsg.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function toggleStar(id, event) {
+      event.stopPropagation();
+      if (starred.has(id)) {
+        starred.delete(id);
+        showToast('Removed from bookmarks');
+      } else {
+        starred.add(id);
+        showToast('Added to bookmarks');
+      }
+      updateStarredUI();
+      if (activeCategory === 'starred') filterDirectory();
+    }
+
+    function copyLink(url, event) {
+      event.stopPropagation();
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Link copied to clipboard!');
+      });
+    }
+
+    // ─────────────────────────────────────
+    // Filtering & Search
+    // ─────────────────────────────────────
+    function setCategory(cat, targetSectionId) {
+      activeCategory = cat;
+      activeTagFilter = null;
+
+      // Update sidebar active states
+      sidebarNavItems.forEach(item => {
+        if (item.getAttribute('data-category') === cat && !item.getAttribute('data-filter')) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      // Update pill active states
+      categoryPills.forEach(pill => {
+        if (pill.getAttribute('data-category') === cat) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+
+      // Update status label
+      if (activeFilterText) {
+        if (cat === 'all') activeFilterText.textContent = 'All Directory';
+        else if (cat === 'starred') activeFilterText.textContent = 'Bookmarks';
+        else activeFilterText.textContent = cat;
+      }
+
+      filterDirectory();
+
+      // Close mobile sidebar if open
+      if (window.innerWidth <= 1024) {
+        closeSidebar();
+      }
+
+      // Smooth scroll if specific section clicked
+      if (targetSectionId && cat !== 'all' && cat !== 'starred') {
+        const sec = document.getElementById(targetSectionId);
+        if (sec) {
+          const y = sec.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function resetFilters() {
+      if (searchInput) {
+        searchInput.value = '';
+        searchQuery = '';
+        if (searchClearBtn) searchClearBtn.style.display = 'none';
+      }
+      setCategory('all');
+    }
+
+    if (filterResetBtn) filterResetBtn.addEventListener('click', resetFilters);
+
+    function filterDirectory() {
+      const q = searchQuery.toLowerCase().trim();
+      let visibleCount = 0;
+
+      categorySections.forEach(section => {
+        const sectionCat = section.getAttribute('data-category-section');
+        let sectionVisibleCount = 0;
+        const cards = section.querySelectorAll('.site-card');
+
+        cards.forEach(card => {
+          const cardId = card.getAttribute('data-id');
+          const name = card.getAttribute('data-name') || '';
+          const domain = card.getAttribute('data-domain') || '';
+          const tags = card.getAttribute('data-tags') || '';
+
+          let matchesCategory = false;
+          if (activeCategory === 'all') {
+            matchesCategory = true;
+          } else if (activeCategory === 'starred') {
+            matchesCategory = starred.has(cardId);
+          } else {
+            matchesCategory = (sectionCat === activeCategory);
+          }
+
+          let matchesSearch = true;
+          if (q) {
+            matchesSearch = name.includes(q) || domain.includes(q) || tags.includes(q) || sectionCat.toLowerCase().includes(q);
+          }
+
+          if (matchesCategory && matchesSearch) {
+            card.style.display = '';
+            sectionVisibleCount++;
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        section.style.display = (sectionVisibleCount > 0) ? 'block' : 'none';
+      });
+
+      if (resultsCountText) {
+        resultsCountText.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'site' : 'sites'}`;
+      }
+      if (emptyState) {
+        emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
+      }
+      refreshIcons();
+    }
+
+    // Attach click listeners to Sidebar Items
+    sidebarNavItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const cat = item.getAttribute('data-category');
+        const sectionId = item.getAttribute('data-section-id');
+        if (cat) {
+          setCategory(cat, sectionId);
+        }
+      });
+    });
+
+    // Attach click listeners to Category Pills
+    categoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const cat = pill.getAttribute('data-category');
+        if (cat) setCategory(cat);
+      });
+    });
+
+    // Search Input Event
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (searchClearBtn) {
+          searchClearBtn.style.display = searchQuery ? 'flex' : 'none';
+        }
+        filterDirectory();
+      });
+    }
+
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchQuery = '';
+          searchClearBtn.style.display = 'none';
+          searchInput.focus();
+          filterDirectory();
+        }
+      });
+    }
+
+    // Keyboard shortcut '/' and 'Ctrl+K' / 'Cmd+K' to focus search
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        if (searchInput) searchInput.focus();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        if (searchInput) searchInput.focus();
+      }
+      if (e.key === 'Escape') {
+        if (document.activeElement === searchInput) {
+          searchInput.blur();
+        }
+        closeSidebar();
+      }
+    });
+
+    // Handle initial URL parameters (e.g. ?filter=starred or ?q=...)
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const filterParam = urlParams.get('filter');
+      const qParam = urlParams.get('q');
+      if (filterParam === 'starred') {
+        setCategory('starred');
+      }
+      if (qParam && searchInput) {
+        searchInput.value = qParam;
+        searchQuery = qParam;
+        if (searchClearBtn) searchClearBtn.style.display = 'flex';
+        filterDirectory();
+      }
+    } catch(e) {}
+  </script>
+</body>
+</html>

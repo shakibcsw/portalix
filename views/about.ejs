@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>About Portalix — Streaming &amp; Media Resource Directory</title>
+  <meta name="title" content="About Portalix — Streaming &amp; Media Resource Directory">
+  <meta name="description" content="Learn more about Portalix: a curated directory and media indexer for movies, anime, manga, live sports, and streaming applications.">
+  <meta name="keywords" content="portalix about, streaming index, media directory, anime index, manga directory, sports streaming portal">
+  <meta name="author" content="Portalix">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#090a0c" id="meta-theme-color">
+  <link rel="canonical" href="https://portalix.vercel.app/about">
+
+  <!-- Favicon & App Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portalix.vercel.app/about">
+  <meta property="og:site_name" content="Portalix">
+  <meta property="og:title" content="About Portalix — Streaming &amp; Media Resource Directory">
+  <meta property="og:description" content="Learn more about Portalix: a curated directory and media indexer for movies, anime, manga, live sports, and streaming applications.">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://portalix.vercel.app/about">
+  <meta name="twitter:title" content="About Portalix — Streaming &amp; Media Resource Directory">
+  <meta name="twitter:description" content="Learn more about Portalix: a curated directory and media indexer.">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Portalix",
+    "url": "https://portalix.vercel.app/about",
+    "description": "About Portalix: A curated streaming & media resource directory.",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Portalix",
+      "url": "https://portalix.vercel.app/"
+    }
+  }
+  </script>
+
+  <!-- Prevent FOUC: Instant Device Theme Detection -->
+  <script>
+    (function() {
+      try {
+        let mode = localStorage.getItem('portalix_theme_mode');
+        if (!mode || (mode !== 'light' && mode !== 'dark')) {
+          mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', mode);
+      } catch(e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --color-scheme: dark;
+      --bg: #090a0c;
+      --bg-sidebar: #0e1014;
+      --bg-sidebar-hover: #161920;
+      --bg-sidebar-active: #1e222b;
+      --bg-card: #13151a;
+      --bg-card-hover: #191c23;
+      --bg-input: #0f1116;
+      --border: #1f232c;
+      --border-light: #2c313c;
+      --border-focus: #4b5262;
+      --text: #f0f2f5;
+      --text-muted: #8e94a0;
+      --text-dim: #5c6270;
+      --accent: #e2e8f0;
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="light"] {
+      --color-scheme: light;
+      --bg: #f8f9fa;
+      --bg-sidebar: #ffffff;
+      --bg-sidebar-hover: #f1f3f5;
+      --bg-sidebar-active: #e9ecef;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f3f5;
+      --bg-input: #ffffff;
+      --border: #e2e4e8;
+      --border-light: #d0d4dc;
+      --border-focus: #8c93a0;
+      --text: #111418;
+      --text-muted: #575e6b;
+      --text-dim: #8b929e;
+      --accent: #1e2229;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --color-scheme: light;
+        --bg: #f8f9fa;
+        --bg-sidebar: #ffffff;
+        --bg-sidebar-hover: #f1f3f5;
+        --bg-sidebar-active: #e9ecef;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f1f3f5;
+        --bg-input: #ffffff;
+        --border: #e2e4e8;
+        --border-light: #d0d4dc;
+        --border-focus: #8c93a0;
+        --text: #111418;
+        --text-muted: #575e6b;
+        --text-dim: #8b929e;
+        --accent: #1e2229;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      touch-action: pan-x pan-y;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-light);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--border-focus);
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) transparent;
+    }
+
+    /* Lucide Icon Helpers */
+    .lucide-icon-xs {
+      width: 13px;
+      height: 13px;
+      stroke-width: 2.2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .lucide-icon-sm {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .lucide-icon-md {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .lucide-icon-lg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* App Shell */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 990;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .sidebar-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Sidebar */
+    aside.sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      left: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      z-index: 995;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sidebar-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      height: var(--topbar-height);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-logo {
+      border-radius: 7px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sidebar-brand-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .sidebar-brand-badge {
+      font-size: 0.68rem;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      line-height: 0;
+    }
+    .sidebar-close-btn:hover {
+      color: var(--text);
+      background: var(--bg-sidebar-hover);
+    }
+
+    .sidebar-nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding: 4px 10px 6px;
+    }
+
+    .sidebar-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .sidebar-nav-item:hover {
+      color: var(--text);
+      background: var(--bg-sidebar-hover);
+    }
+
+    .sidebar-nav-item.active {
+      color: var(--text);
+      background: var(--bg-sidebar-active);
+      font-weight: 600;
+    }
+
+    .sidebar-nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: var(--accent);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .sidebar-nav-item .nav-text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-nav-item .nav-count {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      padding: 14px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-sidebar);
+    }
+
+    /* Main Canvas */
+    .main-canvas {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* Topbar */
+    header.app-topbar {
+      height: var(--topbar-height);
+      position: sticky;
+      top: 0;
+      z-index: 980;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      line-height: 0;
+    }
+    .mobile-menu-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .topbar-brand-mobile {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topbar-spacer {
+      flex: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-theme-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topbar-theme-icon-btn:hover {
+      color: var(--text);
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    /* Page Content */
+    main.page-content {
+      flex: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+      width: 100%;
+    }
+
+    .page-title-group {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .page-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Content Blocks */
+    .content-block {
+      margin-bottom: 40px;
+    }
+
+    .content-block h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .content-block p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .content-block p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Feature Grid (Using Subtle, Clean Accents: Emerald, Amber, Rose, Violet, Teal) */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-icon-wrapper {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    /* Color Accents (No Indigo, No Blue) */
+    .accent-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .accent-amber {
+      background: rgba(245, 158, 11, 0.12);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .accent-rose {
+      background: rgba(244, 63, 94, 0.12);
+      color: #f43f5e;
+      border: 1px solid rgba(244, 63, 94, 0.25);
+    }
+    .accent-violet {
+      background: rgba(168, 85, 247, 0.12);
+      color: #a855f7;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+    }
+    .accent-teal {
+      background: rgba(20, 184, 166, 0.12);
+      color: #14b8a6;
+      border: 1px solid rgba(20, 184, 166, 0.25);
+    }
+    .accent-orange {
+      background: rgba(249, 115, 22, 0.12);
+      color: #f97316;
+      border: 1px solid rgba(249, 115, 22, 0.25);
+    }
+
+    .feature-card-header {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.55;
+    }
+
+    /* Categories Overview Section */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .cat-item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .cat-item-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+
+    .cat-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-item-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cat-item-count {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+
+    .cat-item-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    /* Card Anatomy / How Links Work */
+    .guide-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .guide-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .guide-step-content h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .guide-step-content p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    /* Disclaimer Card */
+    .disclaimer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .disclaimer-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* CTA Section */
+    .explore-cta {
+      margin-top: 36px;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .explore-cta-text h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .explore-cta-text p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .explore-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer.detailed-footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 44px 28px 24px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--text);
+    }
+
+    .footer-badge-count {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+
+    .legal-notice {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .back-to-top-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .back-to-top-btn:hover {
+      color: var(--text);
+      background: var(--bg-card-hover);
+    }
+
+    @media (max-width: 1024px) {
+      aside.sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 280px;
+        max-width: 85vw;
+        transform: translateX(-100%);
+        box-shadow: 0 0 35px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+      }
+      aside.sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-close-btn {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar-brand-mobile {
+        display: flex;
+      }
+      header.app-topbar {
+        padding: 0 20px;
+      }
+      main.page-content {
+        padding: 24px 20px 48px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      main.page-content {
+        padding: 20px 16px 40px;
+      }
+      .page-title {
+        font-size: 1.35rem;
+      }
+      .feature-grid, .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      header.app-topbar {
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .topbar-brand-title {
+        display: none;
+      }
+      main.page-content {
+        padding: 16px 12px 36px;
+      }
+      .page-title {
+        font-size: 1.2rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      footer.detailed-footer {
+        padding: 32px 12px 20px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .explore-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <%- include('partials/sidebar', { categories: typeof categories !== 'undefined' ? categories : [], totalCount: typeof totalCount !== 'undefined' ? totalCount : 75, activePage: 'about' }) %>
+    </aside>
+
+    <!-- Main Canvas Area -->
+    <div class="main-canvas">
+      <!-- App Topbar Partial -->
+      <%- include('partials/header', { showSearch: false, activePage: 'about' }) %>
+
+      <!-- Main Content -->
+      <main class="page-content">
+        <!-- Title Group -->
+        <div class="page-title-group">
+          <div class="page-tag">
+            <i data-lucide="compass" class="lucide-icon-xs"></i>
+            <span>Directory Guide &amp; Overview</span>
+          </div>
+          <h1 class="page-title">About Portalix Directory</h1>
+          <p class="page-subtitle">A curated resource directory designed to provide swift, direct navigation to verified streaming platforms, official anime &amp; manga publishers, live sports broadcasters, and open media tools across the web.</p>
+        </div>
+
+        <!-- Section 1: What is Portalix -->
+        <div class="content-block">
+          <h2>
+            <i data-lucide="sparkles" class="lucide-icon-md" style="color: #f59e0b;"></i>
+            <span>What is Portalix?</span>
+          </h2>
+          <p>
+            Finding media and streaming platforms across the web often means dealing with dead redirects, spoofed clones, and spam-laden search results. <strong>Portalix</strong> serves as a clean, centralized catalog that indexes direct links to popular media destinations in one fast, clutter-free dashboard.
+          </p>
+          <p>
+            Every resource is categorized and presented with its live domain name, direct access actions, and quick link copying—eliminating the need to browse through multiple ad walls or untrusted intermediary pages.
+          </p>
+        </div>
+
+        <!-- Section 2: Platform Features (No tech stack, just user features) -->
+        <div class="content-block">
+          <h2>
+            <i data-lucide="layers" class="lucide-icon-md" style="color: #10b981;"></i>
+            <span>Platform Features</span>
+          </h2>
+          
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon-wrapper accent-teal">
+                <i data-lucide="search" class="lucide-icon-md"></i>
+              </div>
+              <div class="feature-card-header">Instant Live Search</div>
+              <p>Type <kbd style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; background: var(--bg); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px;">/</kbd> anywhere to search in real time by name, domain extension, category, or tags.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-wrapper accent-amber">
+                <i data-lucide="bookmark" class="lucide-icon-md"></i>
+              </div>
+              <div class="feature-card-header">Private Browser Bookmarks</div>
+              <p>Star your favorite portals to maintain a personalized bookmarks view saved locally in your browser without needing an account.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-wrapper accent-emerald">
+                <i data-lucide="copy" class="lucide-icon-md"></i>
+              </div>
+              <div class="feature-card-header">1-Click Quick Link Copy</div>
+              <p>Copy clean destination URLs directly to your clipboard in a single tap without opening the link or leaving the page.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-wrapper accent-rose">
+                <i data-lucide="external-link" class="lucide-icon-md"></i>
+              </div>
+              <div class="feature-card-header">Direct Navigation</div>
+              <p>Launch straight to the target service in a new secure browser tab with referrer privacy protection enabled.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-wrapper accent-violet">
+                <i data-lucide="sun-moon" class="lucide-icon-md"></i>
+              </div>
+              <div class="feature-card-header">Adaptive Dark &amp; Light Themes</div>
+              <p>Seamlessly toggle between high-contrast dark and light modes with automatic syncing to your device’s system preference.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-wrapper accent-orange">
+                <i data-lucide="smartphone" class="lucide-icon-md"></i>
+              </div>
+              <div class="feature-card-header">Mobile Drawer &amp; Touch Controls</div>
+              <p>Responsive slide-out navigation drawer with pinch-to-zoom protection for smooth browsing across all phones and tablets.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Indexed Categories & Resources -->
+        <div class="content-block">
+          <h2>
+            <i data-lucide="layout-grid" class="lucide-icon-md" style="color: #a855f7;"></i>
+            <span>Directory Categories &amp; Links</span>
+          </h2>
+          <p>
+            Explore our curated sections spanning movies, animation, reading, live sporting events, premium services, and standalone media applications:
+          </p>
+
+          <div class="categories-grid">
+            <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
+              <% 
+                const accentClasses = [
+                  'accent-rose',
+                  'accent-emerald',
+                  'accent-amber',
+                  'accent-teal',
+                  'accent-violet',
+                  'accent-orange',
+                  'accent-emerald',
+                  'accent-amber',
+                  'accent-rose'
+                ];
+              %>
+              <% categories.forEach(function(cat, index) { %>
+                <% const currentAccent = accentClasses[index % accentClasses.length]; %>
+                <a href="/#section-<%= cat.id %>" class="cat-item-card" title="Browse <%= cat.name %> in directory">
+                  <div class="cat-item-top">
+                    <div class="cat-item-title-group">
+                      <div class="feature-icon-wrapper <%= currentAccent %>" style="width: 30px; height: 30px; margin-bottom: 0;">
+                        <i data-lucide="<%= cat.icon %>" class="lucide-icon-sm"></i>
+                      </div>
+                      <span><%= cat.name %></span>
+                    </div>
+                    <span class="cat-item-count"><%= cat.count %> links</span>
+                  </div>
+                  <p class="cat-item-desc"><%= cat.desc %></p>
+                </a>
+              <% }); %>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Section 4: How Directory Cards Work -->
+        <div class="content-block">
+          <h2>
+            <i data-lucide="mouse-pointer-click" class="lucide-icon-md" style="color: #14b8a6;"></i>
+            <span>How Directory Links Work</span>
+          </h2>
+          
+          <div class="guide-box">
+            <div class="guide-step">
+              <div class="guide-step-num">1</div>
+              <div class="guide-step-content">
+                <h4>Instant Visual Identification</h4>
+                <p>Each card displays the service’s official favicon and exact domain name (e.g. <code>.to</code>, <code>.su</code>, <code>.net</code>) so you can quickly identify the exact platform you are looking for.</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="guide-step-num">2</div>
+              <div class="guide-step-content">
+                <h4>Quick Actions (Copy &amp; Star)</h4>
+                <p>Use the copy button to grab clean URLs directly, or click the bookmark star to save the service to your browser’s local Bookmarks section.</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="guide-step-num">3</div>
+              <div class="guide-step-content">
+                <h4>Direct 1-Click Launch</h4>
+                <p>Click anywhere on the card or hit the <strong>Open ↗</strong> button to immediately launch the destination URL in a secure new browser tab.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Disclaimer & Legal Notice -->
+        <div class="content-block">
+          <h2>
+            <i data-lucide="shield-alert" class="lucide-icon-md" style="color: #f59e0b;"></i>
+            <span>Disclaimer &amp; Notice</span>
+          </h2>
+          <div class="disclaimer-card">
+            <p>
+              <strong>Curated Indexing:</strong> Portalix operates exclusively as an open web directory and indexer. We aggregate and organize direct navigation links to verified, legitimate streaming platforms, official anime and manga publishers, sports broadcasters, and open-source media utilities across the internet.
+            </p>
+            <p>
+              Portalix does <strong>not</strong> host, store, stream, broadcast, upload, or control any multimedia files, streams, or copyrighted material on its servers. All linked platforms are independent third-party services. Users are advised to review the terms of each external service and ensure compliance with their local jurisdiction.
+            </p>
+          </div>
+        </div>
+
+        <!-- Explore CTA -->
+        <div class="explore-cta">
+          <div class="explore-cta-text">
+            <h3>Ready to explore the directory?</h3>
+            <p>Browse through <%= typeof totalCount !== 'undefined' ? totalCount : 75 %> curated links across all categories.</p>
+          </div>
+          <a href="/" class="explore-btn">
+            <i data-lucide="compass" class="lucide-icon-sm"></i>
+            <span>Open Directory</span>
+          </a>
+        </div>
+      </main>
+
+      <!-- Detailed Footer Partial -->
+      <%- include('partials/footer') %>
+    </div>
+  </div>
+
+  <script>
+    // Theme Management (Light / Dark)
+    let savedTheme = localStorage.getItem('portalix_theme_mode');
+    if (!savedTheme || (savedTheme !== 'light' && savedTheme !== 'dark')) {
+      savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    let currentThemeMode = savedTheme;
+
+    function applyTheme(mode) {
+      currentThemeMode = mode;
+      localStorage.setItem('portalix_theme_mode', mode);
+      document.documentElement.setAttribute('data-theme', mode);
+
+      const iconLight = document.getElementById('theme-icon-light');
+      const iconDark = document.getElementById('theme-icon-dark');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+
+      if (mode === 'light') {
+        if (metaThemeColor) metaThemeColor.setAttribute('content', '#f8f9fa');
+        if (iconLight) iconLight.style.display = 'none';
+        if (iconDark) iconDark.style.display = 'inline-block';
+      } else {
+        if (metaThemeColor) metaThemeColor.setAttribute('content', '#090a0c');
+        if (iconLight) iconLight.style.display = 'inline-block';
+        if (iconDark) iconDark.style.display = 'none';
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const nextMode = (currentThemeMode === 'dark') ? 'light' : 'dark';
+        applyTheme(nextMode);
+      });
+    }
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      const stored = localStorage.getItem('portalix_theme_mode');
+      if (!stored) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+
+    applyTheme(currentThemeMode);
+
+    // Sidebar Mobile Drawer Controls
+    const sidebar = document.getElementById('app-sidebar');
+    const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+    const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      if (sidebar) sidebar.classList.add('open');
+      if (sidebarOverlay) sidebarOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      if (sidebar) sidebar.classList.remove('open');
+      if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', openSidebar);
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Starred count sync in sidebar
+    try {
+      const starred = new Set(JSON.parse(localStorage.getItem('portalix_bookmarks') || '[]'));
+      const countSidebar = document.getElementById('starred-count-sidebar');
+      if (countSidebar) countSidebar.textContent = starred.size;
+    } catch(e) {}
+
+    // When sidebar categories clicked from about page, redirect to home with hash
+    const sidebarCatBtns = document.querySelectorAll('.sidebar-cat-btn');
+    sidebarCatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const secId = btn.getAttribute('data-section-id');
+        window.location.href = '/#' + (secId || '');
+      });
+    });
+
+    const navAll = document.getElementById('nav-all');
+    if (navAll) {
+      navAll.addEventListener('click', () => {
+        window.location.href = '/';
+      });
+    }
+
+    const navStarred = document.getElementById('nav-starred');
+    if (navStarred) {
+      navStarred.addEventListener('click', () => {
+        window.location.href = '/?filter=starred';
+      });
+    }
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
